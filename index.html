@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>聚了么·周末吃啥</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <h1><i class="fas fa-utensils"></i> 聚了么·周末吃啥</h1>
+            <p class="subtitle">智能推荐 · 拒绝纠结 · 周末聚餐神器</p>
+        </header>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 左侧：人员管理面板 -->
+            <section class="panel member-panel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-users"></i> 团队成员管理</h2>
+                    <div class="team-stats">
+                        <span class="member-count" id="memberCount">当前人数: 0人</span>
+                        <span class="team-scale" id="teamScale"></span>
+                    </div>
+                </div>
+
+                <div class="member-form">
+                    <input type="text" id="memberName" placeholder="姓名" class="input-field">
+                    <input type="text" id="memberLocation" placeholder="位置（如：朝阳区国贸）" class="input-field location-input">
+                    <select id="memberTaste" class="select-field">
+                        <option value="">选择口味偏好</option>
+                        <option value="川菜">🌶️ 川菜</option>
+                        <option value="粤菜">🥢 粤菜</option>
+                        <option value="湘菜">🌶️🌶️ 湘菜</option>
+                        <option value="东北菜">🥘 东北菜</option>
+                        <option value="日料">🍣 日料</option>
+                        <option value="韩料">🥢 韩料</option>
+                        <option value="西餐">🍝 西餐</option>
+                        <option value="火锅">🍲 火锅</option>
+                        <option value="烧烤">🍖 烧烤</option>
+                        <option value="海鲜">🦐 海鲜</option>
+                    </select>
+                    <select id="memberBudget" class="select-field">
+                        <option value="">选择预算标准</option>
+                        <option value="50">人均 50元以下</option>
+                        <option value="100">人均 50-100元</option>
+                        <option value="150">人均 100-150元</option>
+                        <option value="200">人均 150-200元</option>
+                        <option value="300">人均 200-300元</option>
+                        <option value="500">人均 300元以上</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="addMember()">
+                        <i class="fas fa-plus"></i> 添加成员
+                    </button>
+                </div>
+
+                <div class="member-list" id="memberList">
+                    <!-- 动态添加的成员卡片 -->
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" onclick="clearAllMembers()">
+                        <i class="fas fa-trash-alt"></i> 清空所有
+                    </button>
+                    <button class="btn btn-success" onclick="findRestaurants()" id="findBtn" disabled>
+                        <i class="fas fa-search"></i> 开始推荐
+                    </button>
+                </div>
+            </section>
+
+            <!-- 右侧：推荐结果面板 -->
+            <section class="panel result-panel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-star"></i> 智能推荐结果</h2>
+                    <div class="algorithm-info" id="algorithmInfo"></div>
+                </div>
+
+                <div class="result-content" id="resultContent">
+                    <div class="empty-state">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <p>添加团队成员后开始推荐</p>
+                    </div>
+                </div>
+
+                <!-- 加载动画 -->
+                <div class="loading" id="loading" style="display: none;">
+                    <div class="loading-spinner"></div>
+                    <p id="loadingText">正在计算最优位置...</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- 餐厅详情弹窗 -->
+        <div class="modal" id="restaurantModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modalTitle">餐厅详情</h3>
+                    <button class="close-btn" onclick="closeModal()">&times;</button>
+                </div>
+                <div class="modal-body" id="modalBody">
+                    <!-- 餐厅详细信息 -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
